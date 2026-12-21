@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Birthday, Dr. Guirguis Samir ✨</title>
+  <meta name="description" content="A special birthday universe made with love for Dr. Guirguis Samir from Sandy — memories, wishes, Open When letters, and a final surprise.">
+  <meta property="og:title" content="Happy Birthday, Dr. Guirguis Samir ✨">
+  <meta property="og:description" content="Welcome to your birthday universe — made with love by Sandy ❤️">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#050a18">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <header class="topbar" dir="ltr">
+    <div class="station-pill" id="stationPill" hidden>
+      <span id="stationNum">01</span>
+      <span class="sep">/</span>
+      <span id="stationLabel">Birthday Surprise</span>
+    </div>
+    <span id="topbarSpacer"></span>
+    <button class="icon-btn" id="musicBtn" type="button" aria-label="Toggle Happy Birthday music" aria-pressed="false" title="Music">
+      <span id="musicIcon" aria-hidden="true">🔇</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Station 1: Welcome to your universe -->
+    <section class="on" data-label="Welcome" aria-label="Welcome to your universe">
+      <div class="hero" dir="ltr">
+        <div class="hero-crest" aria-hidden="true">🌌</div>
+        <p class="eyebrow">A Birthday Gift Made With Love</p>
+        <h1>Welcome to your universe</h1>
+        <div class="divider" aria-hidden="true"></div>
+        <div class="name-wrap">
+          <div id="name" aria-live="polite"></div>
+        </div>
+        <p class="hero-note">Every star here holds a memory, a wish, and a little reminder of how special you are.</p>
+        <div class="btn-group">
+          <button class="btn" id="enterBtn" type="button">Enter My Universe ✨</button>
+          <button class="btn btn-ghost" id="heroMusicBtn" type="button">🎵 Play Happy Birthday to You</button>
+        </div>
+        <p class="music-hint" id="musicHint" hidden>♪ Music is playing softly in the background</p>
+      </div>
+    </section>
+
+    <!-- Station 2: The Birthday Surprise -->
+    <section data-label="Birthday Surprise" aria-label="The Birthday Surprise">
+      <p class="eyebrow" dir="ltr">Make a Wish</p>
+      <h2 dir="ltr">The Birthday Surprise 🎂</h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="subtitle">دوس على كل شمعة عشان تطفيها واتمنى أمنية حلوة من قلبك 🕯️</p>
+
+      <div class="cake-stage">
+        <div class="cake-glow" id="cakeGlow" aria-hidden="true"></div>
+        <div class="cake" role="group" aria-label="Interactive birthday cake with 5 candles">
+          <div class="candles" id="candlesWrap">
+            <button class="candle" type="button" aria-label="Candle 1"><span class="wick"></span><span class="flame"></span><span class="smoke"></span></button>
+            <button class="candle" type="button" aria-label="Candle 2"><span class="wick"></span><span class="flame"></span><span class="smoke"></span></button>
+            <button class="candle" type="button" aria-label="Candle 3"><span class="wick"></span><span class="flame"></span><span class="smoke"></span></button>
+            <button class="candle" type="button" aria-label="Candle 4"><span class="wick"></span><span class="flame"></span><span class="smoke"></span></button>
+            <button class="candle" type="button" aria-label="Candle 5"><span class="wick"></span><span class="flame"></span><span class="smoke"></span></button>
+          </div>
+          <div class="tier tier-top"><div class="tier-pearls"></div></div>
+          <div class="tier tier-mid"><div class="tier-pearls"></div></div>
+          <div class="tier tier-bot"><div class="tier-pearls"></div></div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <p class="cake-status" id="cakeStatus">فاضل ٥ شموع منوّرين ✨</p>
+        <p id="wish" hidden>كل سنة وإنت طيب يا دكتور جرجس 🎉 اتمنى أمنية حلوة ✨❤️</p>
+
+        <div class="cake-actions">
+          <button class="btn btn-rose" id="blowBtn" type="button">🌬️ طفي الشموع كلها</button>
+          <button class="btn btn-ghost" id="relightBtn" type="button" hidden>🕯️ ولّعهم تاني</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Station 3: Our Scrapbook -->
+    <section data-label="Our Scrapbook" aria-label="Our Scrapbook">
+      <p class="eyebrow" dir="ltr">Polaroid Memories</p>
+      <h2 dir="ltr">Our Scrapbook 📸</h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="subtitle">دوس على أي صورة عشان تتقلب وتعرف الحكاية اللي وراها</p>
+      <div class="scrapbook-grid" id="scrapbook"></div>
+    </section>
+
+    <!-- Station 4: Reasons Jar -->
+    <section data-label="Reasons Jar" aria-label="Reasons Jar">
+      <p class="eyebrow" dir="ltr">Little Reminders</p>
+      <h2 dir="ltr">Reasons Jar ❤️</h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="subtitle">دوس على البرطمان وكل مرة هتطلعلك حاجة من أكتر الحاجات اللي بتخليني أقدّرك</p>
+
+      <div class="jar-panel">
+        <button class="jar-btn" id="jarBtn" type="button" aria-label="Draw a reason from the jar">
+          <span class="jar-lid"></span>
+          <span class="jar-neck"></span>
+          <span class="jar-ribbon"></span>
+          <span class="jar-tag">For You</span>
+          <span class="jar-body">
+            <span class="jar-notes" id="jarNotes"></span>
+          </span>
+        </button>
+
+        <p class="jar-count" id="jarCount">جاهز؟ دوس على البرطمان 💗</p>
+        <div class="jar-dots" id="jarDots" aria-hidden="true"></div>
+
+        <div class="reason-card" id="reasonCard" hidden>
+          <span class="reason-badge" id="reasonBadge">سبب ١ من ١٠</span>
+          <p class="reason-text" id="reasonText"></p>
+        </div>
+
+        <button class="btn btn-ghost" id="jarActionBtn" type="button" style="margin-top:16px">💌 اسحب سبب جديد</button>
+      </div>
+    </section>
+
+    <!-- Station 5: Open When... -->
+    <section data-label="Open When..." aria-label="Open When envelopes">
+      <p class="eyebrow" dir="ltr">Letters For Every Mood</p>
+      <h2 dir="ltr">Open When... 💌</h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="subtitle">اختار الظرف اللي محتاجه دلوقتي... كل ظرف جواه رسالة معمولة علشانك</p>
+      <div class="envs-grid" id="envsGrid" dir="ltr"></div>
+    </section>
+
+    <!-- Station 6: Our Future Bucket List -->
+    <section data-label="Bucket List" aria-label="Our Future Bucket List">
+      <p class="eyebrow" dir="ltr">Dreams &amp; Wishes</p>
+      <h2 dir="ltr">Our Future Bucket List ✨</h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="subtitle">دوس على كل أمنية علشان تنوّرها بنجمة لما تحققها بإذن الله ⭐</p>
+      <div class="wish-list" id="wishList"></div>
+      <p class="bucket-closing">قولت اكتب امنياتك علشان تفضل فاكرها و أتمنى انك توصلها و تحقق كل اللي نفسك فيه🥰♥️</p>
+    </section>
+
+    <!-- Station 7: The Final Letter -->
+    <section data-label="Final Letter" aria-label="The Final Letter">
+      <p class="eyebrow" dir="ltr">From My Heart</p>
+      <h2 dir="ltr">The Final Letter ❤️</h2>
+      <div class="divider" aria-hidden="true"></div>
+
+      <article class="letter-shell" id="letterShell">
+        <div class="letter-seal" aria-hidden="true">💌</div>
+        <p class="letter-greeting" dir="ltr">To My Favorite Person, Guirguis ❤️</p>
+        <p dir="ltr">Happy Birthday to you, my favorite human!</p>
+        <p dir="rtl">يمكن الموقع ده كله كان مجرد طريقة علشان أقولك قد إيه إنت شخص مميز بالنسبالي، وقد إيه وجودك بيخلّي تفاصيل كتير في حياتي أحلى.</p>
+        <p dir="ltr">I'm so proud of you and everything you're becoming.</p>
+        <p dir="rtl">أتمنى السنة الجديدة من عمرك تكون مليانة نجاح، ضحك، وراحة بال، وتحقق فيها كل اللي نفسك فيه.</p>
+        <p dir="ltr">I hope you always see how special you are, because you truly deserve all the beautiful things in this world.</p>
+        <p dir="ltr">And remember, no matter how many birthdays pass, you'll always be my favorite pharmacist. 😂❤️</p>
+        <p dir="ltr">Here's to more memories, more laughs, and more beautiful moments together.</p>
+        <div class="letter-divider" aria-hidden="true"></div>
+        <p class="letter-signoff" dir="ltr">Happy Birthday, Dr. Guirguis!</p>
+        <p class="letter-sender" dir="ltr">Sandy ❤️</p>
+      </article>
+
+      <div class="btn-group">
+        <button class="btn btn-rose" id="finaleBtn" type="button">مفاجأة أخيرة 🎁</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Floating Navigation -->
+  <nav class="bottom-nav" id="bottomNav" dir="ltr" hidden aria-label="Stations navigation">
+    <button class="nav-arrow" id="prevBtn" type="button" aria-label="Previous station">‹</button>
+    <div class="nav-dots" id="navDots" role="tablist" aria-label="Jump to station"></div>
+    <button class="nav-arrow" id="nextBtn" type="button" aria-label="Next station">›</button>
+  </nav>
+
+  <!-- Envelope Letter Modal -->
+  <div class="modal" id="envModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <p class="modal-eyebrow" dir="ltr" id="modalEyebrow">Open When Letter</p>
+      <h3 id="modalTitle"></h3>
+      <p class="modal-body" id="modalBody"></p>
+      <button class="btn" id="modalCloseBtn" type="button">اقفل الرسالة</button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo view" hidden>
+    <div class="lightbox-wrap">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+      <button class="btn btn-ghost" id="lightboxClose" type="button">إغلاق الصورة</button>
+    </div>
+  </div>
+
+  <!-- Grand Finale Overlay -->
+  <div class="finale-overlay" id="finaleOverlay" hidden>
+    <div class="heart-constellation" id="heartConstellation">
+      <div class="heart-constellation-center" dir="ltr">
+        <b>Happy Birthday,<br>Dr. Guirguis! ❤️</b>
+        <span>Made with love by Sandy</span>
+      </div>
+    </div>
+    <p class="finale-sub">كل سنة وإنت دايمًا بخير وفرحان وناجح... ودي أجمل ذكرياتنا سوا ✨</p>
+    <div class="finale-gallery" id="finaleGallery"></div>
+    <div class="finale-actions">
+      <button class="btn" id="replayConfettiBtn" type="button">🎉 احتفل تاني</button>
+      <button class="btn btn-ghost" id="finaleBackBtn" type="button">رجوع للرسالة</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
